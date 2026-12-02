@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-tracker-summarization"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "confluent-kafka>=2.16.1",
+    "gigachat>=0.2.4",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+summarization-worker = "summarization.worker:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "ruff>=0.17.6",
+]
+
+[tool.mypy]
+mypy_path = ["src"]
+packages = ["summarization"]
+strict = true
