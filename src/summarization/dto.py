@@ -1,21 +1,19 @@
 from dataclasses import dataclass
+from pydantic import BaseModel
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
-class TaskDto:
+class TaskDto(BaseModel):
     name: str
     text: str
     status: str
     timestamp: str
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
-class DailyReportDto:
+class DailyReportDto(BaseModel):
     user_email: str
     tasks: list[TaskDto]
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
-class SummaryDto:
+class SummaryDto(BaseModel):
     user_email: str
     summary: str

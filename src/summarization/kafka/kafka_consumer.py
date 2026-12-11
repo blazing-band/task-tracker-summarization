@@ -35,7 +35,6 @@ class KafkaConsumer:
 
                 message = json.loads(msg.value().decode("utf-8"))  # type: ignore[union-attr]
                 tasks = DailyReportDto(**message)
-                gigaclient = GigachatClient(settings=self.settings)
                 message = self.gigaclient.form_daily_report(tasks)
                 producer = DailyReportProducer(settings=self.settings)
                 producer.send(message)

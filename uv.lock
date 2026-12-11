@@ -633,6 +633,7 @@ source = { editable = "." }
 dependencies = [
     { name = "confluent-kafka" },
     { name = "gigachat" },
+    { name = "pydantic" },
     { name = "requests" },
 ]
 
@@ -646,6 +647,7 @@ dev = [
 requires-dist = [
     { name = "confluent-kafka", specifier = ">=2.16.1" },
     { name = "gigachat", specifier = ">=0.2.4" },
+    { name = "pydantic", specifier = ">=2.14.4" },
     { name = "requests", specifier = ">=2.34.2" },
 ]
 
