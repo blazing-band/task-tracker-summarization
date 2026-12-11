@@ -19,6 +19,7 @@ class KafkaConsumer:
             }
         )
         self.topic = "daily_tasks_data"
+        self.gigaclient = GigachatClient(settings=self.settings)
 
     def consume(self) -> None:
         try:
@@ -35,7 +36,7 @@ class KafkaConsumer:
                 message = json.loads(msg.value().decode("utf-8"))  # type: ignore[union-attr]
                 tasks = DailyReportDto(**message)
                 gigaclient = GigachatClient(settings=self.settings)
-                message = gigaclient.form_daily_report(tasks)
+                message = self.gigaclient.form_daily_report(tasks)
                 producer = DailyReportProducer(settings=self.settings)
                 producer.send(message)
                 self.consumer.commit()
