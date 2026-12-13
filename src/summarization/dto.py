@@ -1,11 +1,17 @@
-from dataclasses import dataclass
+from enum import StrEnum
+
 from pydantic import BaseModel
+
+
+class TaskStatus(StrEnum):
+    IN_PROGRESS = "IN_PROGRESS"
+    DONE = "DONE"
 
 
 class TaskDto(BaseModel):
     name: str
     text: str
-    status: str
+    status: TaskStatus
     timestamp: str
 
 
