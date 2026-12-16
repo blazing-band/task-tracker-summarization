@@ -15,4 +15,4 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY . .
 RUN uv sync --frozen --no-dev
 
-CMD ["uv", "run", "--env-file", ".env", "src/summarization/main.py"]
+CMD ["uv", "run", "src/summarization/main.py"]
